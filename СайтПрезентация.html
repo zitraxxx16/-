@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Моя презентация</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #171717;
+    color: #fff;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 90vw;
+    height: 78vh;
+
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .stage img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  button {
+    padding: 12px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    background: #3a3a3a;
+    color: #fff;
+    transition: background 0.2s;
+  }
+
+  button:hover  { background: #505050; }
+  button:active { background: #2a2a2a; }
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+    background: #3a3a3a;
+  }
+
+  #counter {
+    min-width: 70px;
+    text-align: center;
+    font-size: 16px;
+    color: #ccc;
+  }
+</style>
+</head>
+
+<body>
+
+  <div class="stage">
+    <img id="slide" src="" alt="Слайд">
+  </div>
+
+  <div class="controls">
+    <button id="prevBtn" onclick="prev()">← Назад</button>
+    <span id="counter">1 / 1</span>
+    <button id="nextBtn" onclick="next()">Вперёд →</button>
+  </div>
+
+<script>
+  // Список слайдов — порядок = порядок показа
+  const images = [
+    "1слайд.png",
+    "2слайд.png",
+    "3слайд.png",
+      "4слайд.png",
+      "5слайд.png",
+      "6слайд.png",
+      "7слайд.png",
+      "8слайд.png",
+      "9слайд.png",
+      "10слайд.png",
+      "11слайд.png",
+      "12слайд.png",
+      "13слайд.png",
+      "14слайд.png",
+      "15слайд.png",
+
+    // добавьте свои файлы
+  ];
+
+  let current = 0;
+
+  const imgEl     = document.getElementById("slide");
+  const counterEl = document.getElementById("counter");
+  const prevBtn   = document.getElementById("prevBtn");
+  const nextBtn   = document.getElementById("nextBtn");
+
+  function show() {
+    if (images.length === 0) {
+      imgEl.src = "";
+      counterEl.textContent = "0 / 0";
+      prevBtn.disabled = true;
+      nextBtn.disabled = true;
+      return;
+    }
+    imgEl.src = images[current];
+    counterEl.textContent = (current + 1) + " / " + images.length;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === images.length - 1;
+  }
+
+  function next() {
+    if (current < images.length - 1) {
+      current++;
+      show();
+    }
+  }
+
+  function prev() {
+    if (current > 0) {
+      current--;
+      show();
+    }
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft")  prev();
+  });
+
+  show();
+</script>
+
+</body>
+</html>
